@@ -1,7 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import { Search, Plus } from "lucide-react";
 import TechniciansTable from "@/components/tables/TechniciansTable";
+import TechnicianForm from "@/components/forms/TechnicianForm";
 
 export default function TechniciansPage() {
+    const [isFormOpen, setIsFormOpen] = useState(false);
+
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -9,7 +15,7 @@ export default function TechniciansPage() {
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Field Technicians</h1>
                     <p className="text-slate-500 dark:text-slate-400">Manage your field team and assignments</p>
                 </div>
-                <button className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
+                <button onClick={() => setIsFormOpen(true)} className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
                     <Plus className="w-5 h-5" />
                     <span>Add Technician</span>
                 </button>
@@ -63,6 +69,8 @@ export default function TechniciansPage() {
             </div>
 
             <TechniciansTable />
+
+            <TechnicianForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
         </div>
     );
 }

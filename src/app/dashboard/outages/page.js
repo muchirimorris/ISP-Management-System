@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { AlertTriangle, Clock, MapPin, Users, Plus, Filter, Search } from "lucide-react";
 import useISPStore from "@/store/useISPStore";
+import OutageForm from "@/components/forms/OutageForm";
 
 export default function OutagesPage() {
     const outages = useISPStore((state) => state.outages);
+    const [isFormOpen, setIsFormOpen] = useState(false);
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-10">
@@ -13,7 +16,7 @@ export default function OutagesPage() {
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Network Outages</h1>
                     <p className="text-slate-500 dark:text-slate-400">Track and manage active service disruptions</p>
                 </div>
-                <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
+                <button onClick={() => setIsFormOpen(true)} className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
                     <AlertTriangle className="w-5 h-5" />
                     <span>Report Outage</span>
                 </button>
@@ -127,6 +130,8 @@ export default function OutagesPage() {
                     </div>
                 ))}
             </div>
+
+            <OutageForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
         </div>
     );
 }

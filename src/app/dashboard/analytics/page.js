@@ -7,35 +7,14 @@ import {
     BarChart, Bar, Legend, PieChart, Pie, Cell
 } from "recharts";
 
-const growthData = [
-    { month: "Jan", acquired: 120, churned: 20 },
-    { month: "Feb", acquired: 135, churned: 15 },
-    { month: "Mar", acquired: 145, churned: 18 },
-    { month: "Apr", acquired: 160, churned: 22 },
-    { month: "May", acquired: 185, churned: 25 },
-    { month: "Jun", acquired: 210, churned: 19 },
-    { month: "Jul", acquired: 240, churned: 23 },
-];
-
-const revenueData = [
-    { month: "Jan", revenue: 45000 },
-    { month: "Feb", revenue: 48000 },
-    { month: "Mar", revenue: 52000 },
-    { month: "Apr", revenue: 55000 },
-    { month: "May", revenue: 59000 },
-    { month: "Jun", revenue: 64000 },
-    { month: "Jul", revenue: 69000 },
-];
-
-const packageDistData = [
-    { name: "Basic (10M)", value: 450 },
-    { name: "Standard (25M)", value: 850 },
-    { name: "Premium (50M)", value: 320 },
-    { name: "Business (100M)", value: 150 },
-];
+import useISPStore from "@/store/useISPStore";
 const COLORS = ['#94a3b8', '#3b82f6', '#8b5cf6', '#0f172a'];
 
 export default function AnalyticsPage() {
+    const growthData = useISPStore((state) => state.growthData);
+    const revenueData = useISPStore((state) => state.revenueData);
+    const packageDistData = useISPStore((state) => state.packageDistData);
+
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

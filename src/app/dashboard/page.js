@@ -9,26 +9,13 @@ import {
     BarChart, Bar, Legend
 } from "recharts";
 
-const revenueData = [
-    { name: "Jan", revenue: 4000, usage: 2400 },
-    { name: "Feb", revenue: 4500, usage: 3100 },
-    { name: "Mar", revenue: 4800, usage: 3500 },
-    { name: "Apr", revenue: 5100, usage: 4200 },
-    { name: "May", revenue: 5800, usage: 4800 },
-    { name: "Jun", revenue: 6200, usage: 5300 },
-    { name: "Jul", revenue: 7000, usage: 6100 },
-];
-
-const packageDistData = [
-    { name: "Basic (10M)", users: 450 },
-    { name: "Standard (25M)", users: 850 },
-    { name: "Premium (50M)", users: 320 },
-    { name: "Business (100M)", users: 150 },
-];
 
 export default function Dashboard() {
     const customers = useISPStore((state) => state.customers);
     const tickets = useISPStore((state) => state.tickets);
+    const revenueData = useISPStore((state) => state.revenueData);
+    const packageDistData = useISPStore((state) => state.packageDistData);
+    const recentActivity = useISPStore((state) => state.recentActivity);
 
     // Derived states for the dashboard
     const openTicketsCount = tickets.filter(t => t.status === "Open" || t.status === "In Progress").length;
@@ -128,30 +115,21 @@ export default function Dashboard() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
-                            <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                                <td className="px-6 py-4 whitespace-nowrap text-slate-500">10 mins ago</td>
-                                <td className="px-6 py-4 font-medium text-slate-900 dark:text-white">Node 4 Offline</td>
-                                <td className="px-6 py-4 text-slate-500">Downtown Area</td>
-                                <td className="px-6 py-4">
-                                    <span className="px-2.5 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-full dark:bg-red-900/30 dark:text-red-400">Critical</span>
-                                </td>
-                            </tr>
-                            <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                                <td className="px-6 py-4 whitespace-nowrap text-slate-500">45 mins ago</td>
-                                <td className="px-6 py-4 font-medium text-slate-900 dark:text-white">New Subscription</td>
-                                <td className="px-6 py-4 text-slate-500">Westside Suburbs</td>
-                                <td className="px-6 py-4">
-                                    <span className="px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-100 rounded-full dark:bg-emerald-900/30 dark:text-emerald-400">Success</span>
-                                </td>
-                            </tr>
-                            <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                                <td className="px-6 py-4 whitespace-nowrap text-slate-500">2 hrs ago</td>
-                                <td className="px-6 py-4 font-medium text-slate-900 dark:text-white">Maintenance Completed</td>
-                                <td className="px-6 py-4 text-slate-500">North Hills</td>
-                                <td className="px-6 py-4">
-                                    <span className="px-2.5 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full dark:bg-blue-900/30 dark:text-blue-400">Info</span>
-                                </td>
-                            </tr>
+                            {recentActivity.map((activity) => (
+                                <tr key={activity.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                    <td className="px-6 py-4 whitespace-nowrap text-slate-500">{activity.time}</td>
+                                    <td className="px-6 py-4 font-medium text-slate-900 dark:text-white">{activity.event}</td>
+                                    <td className="px-6 py-4 text-slate-500">{activity.location}</td>
+                                    <td className="px-6 py-4">
+                                        <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${activity.status === 'Critical' ? 'text-red-700 bg-red-100 dark:bg-red-900/30 dark:text-red-400' :
+                                                activity.status === 'Success' ? 'text-emerald-700 bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400' :
+                                                    'text-blue-700 bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400'
+                                            }`}>
+                                            {activity.status}
+                                        </span>
+                                    </td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
                 </div>

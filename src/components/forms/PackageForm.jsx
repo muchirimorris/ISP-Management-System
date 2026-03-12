@@ -1,9 +1,36 @@
 "use client";
 
+import { useState } from "react";
 import { X } from "lucide-react";
+import useISPStore from "@/store/useISPStore";
 
 export default function PackageForm({ isOpen, onClose }) {
+    const addPackage = useISPStore((state) => state.addPackage);
+    const [name, setName] = useState("");
+    const [speed, setSpeed] = useState("");
+    const [price, setPrice] = useState("");
+    const [type, setType] = useState("Residential");
+    const [description, setDescription] = useState("");
+
     if (!isOpen) return null;
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        addPackage({
+            name,
+            speed: `${speed} Mbps`,
+            price: Number(price),
+            type,
+            features: description.split(",").map(f => f.trim()).filter(Boolean),
+            recommended: false
+        });
+        setName("");
+        setSpeed("");
+        setPrice("");
+        setType("Residential");
+        setDescription("");
+        onClose();
+    };
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
@@ -19,31 +46,34 @@ export default function PackageForm({ isOpen, onClose }) {
                 </div>
 
                 <div className="p-6">
-                    <form className="space-y-4">
+                    <form className="space-y-4" onSubmit={handleSubmit}>
                         <div>
                             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Package Name</label>
-                            <input type="text" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="e.g. Ultra Fast Fiber" />
+                            <input value={name} onChange={(e) => setName(e.target.value)} required type="text" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="e.g. Ultra Fast Fiber" />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Download Speed (Mbps)</label>
-                                <input type="number" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="100" />
+                                <input value={speed} onChange={(e) => setSpeed(e.target.value)} required type="number" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="100" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Upload Speed (Mbps)</label>
-                                <input type="number" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="50" />
+                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Package Type</label>
+                                <select value={type} onChange={(e) => setType(e.target.value)} className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all">
+                                    <option value="Residential">Residential</option>
+                                    <option value="Commercial">Commercial</option>
+                                </select>
                             </div>
                         </div>
 
                         <div>
                             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Monthly Price ($)</label>
-                            <input type="number" step="0.01" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="49.99" />
+                            <input value={price} onChange={(e) => setPrice(e.target.value)} required type="number" step="0.01" className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all" placeholder="49.99" />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-                            <textarea rows={3} className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none" placeholder="Features included in this package..."></textarea>
+                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Features (comma separated)</label>
+                            <textarea value={description} onChange={(e) => setDescription(e.target.value)} required rows={3} className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none" placeholder="Unlimited Data, Free Router..."></textarea>
                         </div>
 
                         <div className="pt-4 flex items-center justify-end gap-3">
@@ -55,8 +85,7 @@ export default function PackageForm({ isOpen, onClose }) {
                                 Cancel
                             </button>
                             <button
-                                type="button"
-                                onClick={onClose}
+                                type="submit"
                                 className="px-4 py-2 font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition-colors shadow-sm"
                             >
                                 Save Package

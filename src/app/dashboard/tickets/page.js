@@ -1,7 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import { Search, Filter, Plus } from "lucide-react";
 import TicketList from "@/components/tickets/TicketList";
+import TicketForm from "@/components/forms/TicketForm";
 
 export default function TicketsPage() {
+    const [isFormOpen, setIsFormOpen] = useState(false);
+
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -9,7 +15,7 @@ export default function TicketsPage() {
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Support Tickets</h1>
                     <p className="text-slate-500 dark:text-slate-400">View and assign reported network issues</p>
                 </div>
-                <button className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
+                <button onClick={() => setIsFormOpen(true)} className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
                     <Plus className="w-5 h-5" />
                     <span>Create Ticket</span>
                 </button>
@@ -80,6 +86,8 @@ export default function TicketsPage() {
             </div>
 
             <TicketList />
+
+            <TicketForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
         </div>
     );
 }
