@@ -19,15 +19,15 @@ import { twMerge } from "tailwind-merge";
 const cn = (...inputs) => twMerge(clsx(inputs));
 
 const navItems = [
-    { name: "Dashboard", href: "/", icon: LayoutDashboard },
-    { name: "Customers", href: "/customers", icon: Users },
-    { name: "Internet Packages", href: "/packages", icon: Wifi },
-    { name: "Payments", href: "/payments", icon: CreditCard },
-    { name: "Network Outages", href: "/outages", icon: AlertTriangle },
-    { name: "Tickets", href: "/tickets", icon: Ticket },
-    { name: "Technicians", href: "/technicians", icon: Wrench },
-    { name: "Analytics", href: "/analytics", icon: BarChart3 },
-    { name: "Settings", href: "/settings", icon: Settings },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Customers", href: "/dashboard/customers", icon: Users },
+    { name: "Internet Packages", href: "/dashboard/packages", icon: Wifi },
+    { name: "Payments", href: "/dashboard/payments", icon: CreditCard },
+    { name: "Network Outages", href: "/dashboard/outages", icon: AlertTriangle },
+    { name: "Tickets", href: "/dashboard/tickets", icon: Ticket },
+    { name: "Technicians", href: "/dashboard/technicians", icon: Wrench },
+    { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+    { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
 export default function Sidebar() {
